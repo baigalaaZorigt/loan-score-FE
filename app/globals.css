@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --academy-blue: #1A56F0;
+  --ink: #0B1B33;
+  --mongol-sun: #FF7A45;
+  --deep-blue: #0E3AC0;
+  --light-blue: #5B8CFF;
+  --sky: #E9F0FF;
+  --cloud: #F6F8FB;
+  --mist: #5B6B85;
+}
+
+@theme inline {
+  --color-background: #0B1B33;
+  --color-foreground: #ffffff;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-heading: var(--font-rubik), system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-brand-blue: #1A56F0;
+  --color-brand-ink: #0B1B33;
+  --color-brand-orange: #FF7A45;
+  --color-brand-deep: #0E3AC0;
+  --color-brand-light: #5B8CFF;
+  --color-brand-sky: #E9F0FF;
+  --color-brand-cloud: #F6F8FB;
+  --color-brand-mist: #5B6B85;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #0B1B33;
+  color: #ffffff;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-rubik), system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(91,140,255,0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(91,140,255,0.7);
+}
+
+/* Constellation background pattern */
+.constellation-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(26,86,240,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255,122,69,0.05) 0%, transparent 50%);
+}
+
+/* Score gauge animation */
+@keyframes score-fill {
+  from { stroke-dashoffset: 283; }
+  to { stroke-dashoffset: var(--target-offset); }
+}
+
+.score-arc {
+  animation: score-fill 1.2s ease-out forwards;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Shimmer loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
